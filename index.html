@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Room Tour</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js",
+                "jsm/":  "https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <!-- Click-to-start overlay -->
+    <div id="instructions">
+        <div class="content">
+            <h1>3D Room Tour</h1>
+            <p id="start-text">▶ Click to Explore</p>
+            <p class="hint">W A S D to move &nbsp;|&nbsp; Hold &amp; drag to look</p>
+        </div>
+    </div>
+
+    <!-- Crosshair -->
+    <div id="crosshair"></div>
+
+    <!-- Exit Tour Button (visible while pointer is locked) -->
+    <button id="exit-btn">✕ Exit Tour</button>
+
+    <!-- Info Panel -->
+    <div id="info-panel" class="hidden">
+        <button id="close-info">&times;</button>
+        <h2 id="info-title"></h2>
+        <p id="info-description"></p>
+    </div>
+
+    <!-- Three.js loaded via ES module import in main.js -->
+    <script type="module" src="main.js"></script>
+</body>
+</html>
