@@ -1,4 +1,4 @@
-import * as THREE from "three";
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js";
 
 // ─── DRAG-TO-LOOK CAMERA CONTROLS
 // Hold the left mouse button and drag to look around.
@@ -24,8 +24,8 @@ function moveRight(camera, distance) {
 // STEP 2: Create the Scene, Camera, and Renderer
 // Scene = the container that holds everything (objects, lights, etc.)
 var scene = new THREE.Scene();
-scene.background = new THREE.Color(0x1a1a2e); // Dark blue background
-scene.fog = new THREE.Fog(0x1a1a2e, 10, 40);  // Fog starts at 10 units, fades out at 40
+scene.background = new THREE.Color(0xf5f5f5); // Light gray background
+scene.fog = new THREE.Fog(0xf5f5f5, 10, 40);  // Fog starts at 10 units, fades out at 40
 
 // Camera = our eyes in the 3D world
 // PerspectiveCamera(field-of-view, aspect ratio, near clip, far clip)
@@ -146,7 +146,7 @@ var ROOM_DEPTH  = 24;
 
 // --- Floor ---
 var floorGeometry = new THREE.PlaneGeometry(ROOM_WIDTH, ROOM_DEPTH);
-var floorMaterial = new THREE.MeshStandardMaterial({ color: 0x16213e, roughness: 0.9 });
+var floorMaterial = new THREE.MeshStandardMaterial({ color: 0xe0e0e0, roughness: 0.8 });
 var floor = new THREE.Mesh(floorGeometry, floorMaterial);
 floor.rotation.x = -Math.PI / 2; // Rotate flat (planes are vertical by default)
 floor.receiveShadow = true;
@@ -154,7 +154,7 @@ scene.add(floor);
 
 // --- Ceiling ---
 var ceilingGeometry = new THREE.PlaneGeometry(ROOM_WIDTH, ROOM_DEPTH);
-var ceilingMaterial = new THREE.MeshStandardMaterial({ color: 0x0f3460, roughness: 1 });
+var ceilingMaterial = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1 });
 var ceiling = new THREE.Mesh(ceilingGeometry, ceilingMaterial);
 ceiling.rotation.x = Math.PI / 2;
 ceiling.position.y = ROOM_HEIGHT;
@@ -175,7 +175,7 @@ function createWall(width, height, color, x, y, z, rotationY) {
     scene.add(wall);
 }
 
-var WALL_COLOR     = 0x1a1a40;
+var WALL_COLOR     = 0xf0f0f0;
 var HALF_WIDTH     = ROOM_WIDTH  / 2;
 var HALF_HEIGHT    = ROOM_HEIGHT / 2;
 var HALF_DEPTH     = ROOM_DEPTH  / 2;
@@ -187,21 +187,21 @@ createWall(ROOM_DEPTH,  ROOM_HEIGHT, WALL_COLOR,   HALF_WIDTH, HALF_HEIGHT,  0, 
 
 // STEP 5: Add Lights
 // Ambient light = soft light that fills the whole room equally (no shadows)
-var ambientLight = new THREE.AmbientLight(0x404060, 0.6);
+var ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
 scene.add(ambientLight);
 
 // Main overhead point light (like a ceiling lamp)
-var centerLight = new THREE.PointLight(0x5588ff, 80, 30);
+var centerLight = new THREE.PointLight(0xffffff, 60, 30);
 centerLight.position.set(0, 8, 0);
 centerLight.castShadow = true;
 scene.add(centerLight);
 
 // Accent lights for mood (one red-pink, one green)
-var accentLightRed = new THREE.PointLight(0xff4466, 40, 15);
+var accentLightRed = new THREE.PointLight(0xffccd5, 30, 15);
 accentLightRed.position.set(-8, 2, -8);
 scene.add(accentLightRed);
 
-var accentLightGreen = new THREE.PointLight(0x44ffaa, 40, 15);
+var accentLightGreen = new THREE.PointLight(0xccffea, 30, 15);
 accentLightGreen.position.set(8, 2, 8);
 scene.add(accentLightGreen);
 
